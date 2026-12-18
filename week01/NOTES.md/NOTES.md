@@ -1,33 +1,61 @@
-1. Pointer vs Reference
+1. Pointer vs Reference?
 
---> Pointer is used to store the address of another variable. It provides more flexibility compared to references because it can be reassigned, point to different variables, and hold `nullptr`.
+--> A Pointer is used to store the address of another variable. It provides more flexibility compared to references because it
+can be reassigned, point to different variables, and hold nullptr.
 
-- Pointer is denoted by `int* p`. 
-- Example: `int* p = &x;` // it Means Go To the House x And get The Value stored in p.
-- Here, `p` stores the address of `x`, and `*p` is used to access the value stored at that address.
+- Pointer is denoted by `int* p`.
+- Example: `int* p = &x;`
+  // Here, p stores the address of x.
+  // *p is used to access the value stored at that address.
 
-    Reffrence is an Another name for Variable. Using refrence you can Change The Existing variable Without need of Copying. it is Less Flexible Commpared to Pointers cause it can't Check Whether the variable is null or not.
+--> Reference is another name for an existing variable. Using a reference, we can change the existing variable without
+creating a copy. It is less flexible compared to pointers.
 
-- Refrence is Denoted by `int& x`.
-- Example: `int& x = p` // it means x And p Are The Same Just Another name for p.
-- Here, `x` is Another Name for Variable `p`. Changes in x Changes the p Also.
+- Reference is denoted by `int& r`.
+- Example: `int& r = x;`
+  // Here, r is another name for variable x.
+  // Changes made through r also change x.
 
-2. Stack vs Heap?
+- A reference cannot be null. It must refer to an existing variable when initialized.
 
---> Stack memory is automatically managed based on function scope and variable lifetime. Heap memory is dynamically allocated during program execution.
+2. Stack vs Heap
+
+--> Stack memory is automatically managed based on function scope and variable lifetime. Heap memory is dynamically
+allocated during program execution.
 
 - Stack memory is automatically released when its lifetime ends.
-- Heap memory needs to be managed manually using `new` and `delete`, or automatically using RAII techniques.
+- Heap memory needs to be managed manually using `new` and
+  `delete`, or automatically using RAII techniques.
 
 Heap Syntax: `int* p = new int();`
 
-- for eg:  
-    int* make() {
-        int x = 5;
-        return &x;
-    }   // here, Make is an Stack Based Function Scope. if it Returns an Address, The Address Would be Known As The Dummy addres Why? Cause The Address is no Longer Exits in the Memory. in stack Based Functions Variables Created Lasts till Function Ends. 
+Example:
 
-Stack Address Are Generally Higher Than heap Address For eg: Sack Address Would Like This 0x7ff... And heap Address might be like this 0x577 Which You See The Address diffrences. Which Directly Makes heap Better in terms of memory Efficiency And Speed. Also You can Access the House and Value in heap unlike Stcak memory Where Variabes Lifetime.    
+int* make() {
+    int x = 5;
+    return &x;
+}
+
+Here, make() returns the address of a local variable. But when the function ends, x's lifetime ends and its memory
+is no longer valid to access.
+
+The address value may still exist in the pointer, but the actual variable's lifetime has ended. Using that pointer
+causes undefined behaviour.
+
+Stack vs Heap Addresses:
+
+- Stack addresses are often seen around 0x7fff...
+- Heap addresses may be seen around 0x55...
+
+However, address positions do not determine speed or efficiency.
+
+- Stack is generally faster because memory allocation and deallocation are simple.
+- Heap is useful when we need dynamically sized memory.
+- Heap memory can remain allocated beyond a function's lifetime until it is explicitly released.
+- Stack memory is automatically released when its scope ends.
+
+Main Difference: Stack follows automatic variable lifetime, while heap memory can have a lifetime controlled independently
+of the function that allocated it.   
 
 3. Leak vs Dangling vs Double Free
 
@@ -37,9 +65,14 @@ Stack Address Are Generally Higher Than heap Address For eg: Sack Address Would 
 - Double Free: Freeing the same dynamically allocated memory more than once.
 
 Causes:
+
 - Memory Leak: Losing the pointer to allocated memory without freeing it.
-- Dangling Pointer: Accessing memory through a pointer after that memory has been freed And it becomes Daggling At the Moment You Are using it After it's being Freed it Cause and error.
-- Double Free: Calling `delete` twice on the same allocated memory address.
+
+- Dangling Pointer: A pointer becomes dangling when the memory it points to is freed or the object's lifetime ends.
+  Using that pointer afterwards causes undefined behaviour.
+
+- Double Free: Calling `delete` more than once on the same
+  allocated memory address.
 
 4. RAII?
 
@@ -49,14 +82,23 @@ It is a C++ technique in which resources are acquired during object initializati
 
 - Constructor: Acquires resources.
 - Destructor: Releases resources.
-- `unique_ptr`: Automatically manages dynamically allocated memory and releases it when the pointer goes out of scope. And it Do Not Allow Copying.
-- for Example: 
-    std::unique_ptr<int[]> a = std::make_unique<int[]>(10);
+- `unique_ptr`: Automatically manages dynamically allocated
+  memory and releases it when the pointer goes out of scope.
+  It does not allow copying because it represents unique ownership.
 
-    void use(std::unique_ptr<int[]> p) {
-        // Do something
-    }
+Example:
 
-    use(a);
-// Here p Can't be use Cause a allredy owns the memory So there is No Place for p. it Give error if you really mean to Hand over The Owner Ship Then You Have to Write This Line Which Hand the memory To a.
-    use(std::move(a)) 
+std::unique_ptr<int[]> a = std::make_unique<int[]>(10);
+
+void use(std::unique_ptr<int[]> p) {
+    // Do something
+}
+
+use(a); // Error: unique_ptr cannot be copied.
+
+use(std::move(a)); // Transfers ownership from a to p.
+                    // After this, a becomes empty.
+
+Important:
+RAII ensures that resources are automatically released when an object's lifetime ends, including when a function
+exits early using return.
