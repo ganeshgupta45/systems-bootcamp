@@ -18,6 +18,12 @@ creating a copy. It is less flexible compared to pointers.
 
 - A reference cannot be null. It must refer to an existing variable when initialized.
 
+- eg: 
+  void inc_ptr(int* p) { *p = *p + 1; }   // what if p is nullptr?
+  void inc_ref(int& r) { r = r + 1; }     // what if r is... what?
+  // Pointers Need an Gaurd To Check Whether Object is Nullptr And refrence Dosen't need of Gaurd Cause object Must Exits. 
+  // This is The Strength of Refrence.
+
 2. Stack vs Heap
 
 --> Stack memory is automatically managed based on function scope and variable lifetime. Heap memory is dynamically
@@ -57,6 +63,17 @@ However, address positions do not determine speed or efficiency.
 Main Difference: Stack follows automatic variable lifetime, while heap memory can have a lifetime controlled independently
 of the function that allocated it.   
 
+- Stack variable Dies when its function ends.
+- Heap memory Survives until it is released (delete or RAII cleanup).
+  And 
+- Runtime sizing means deciding the memory size while the program is running, instead of fixing it beforehand.
+  for eg:
+      int n;
+
+      std::cin >> n;
+
+      int* arr = new int[n];
+      
 3. Leak vs Dangling vs Double Free
 
 --> 
