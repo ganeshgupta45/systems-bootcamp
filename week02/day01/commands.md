@@ -67,17 +67,17 @@ reset
 it Takes one output of 1 Command to Another input as Another Command.
 
 - What number did grep apple logs/fruits.txt | wc -l prints?
-prints: 3 Why? apple appears 3 times in fruits.
+prints: 3   // Why? --> apple appears 3 times in fruits.
 
 - sort and sort logs/fruits.txt | uniq -c.?
 prints: 
       3 apple
       2 banana
       1 cherry
-Why? it denies the Permission if we not sort the file.
+Why sorting before uniq -c? --> sorting Matters here cause uniq -c counts how many times each adjacent matching line appears in a file. so sorting makes the same words adjacent. 
 
 - What does grep apple | wc -l return?
-it Finds line Containing Apples. then Sends Matching line Forward Then wc -1 Counts The Number of lines.
+it Finds line Containing Apples. then Sends Matching line Forward Then wc -l Counts The Number of lines. Here wc stands for word count and -l counts the Number of lines in code.
 
  Step 5: Safe Deletion
 - Commands used:

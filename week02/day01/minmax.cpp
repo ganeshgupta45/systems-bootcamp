@@ -17,8 +17,8 @@ bool find_min_max(const int* arr, int n, int& min_out, int& max_out) {
         }
 
     }
-        min_out = min;
-        max_out = max;
+    min_out = min;
+    max_out = max;
     
     return true;
 }
