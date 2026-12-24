@@ -1,0 +1,6 @@
+INFO start
+INFO load
+WARN slow
+ERROR disk
+INFO save
+ERROR net
