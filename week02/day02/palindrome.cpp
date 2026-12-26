@@ -7,11 +7,11 @@ bool is_palindrome(const char *s) {
     return false;
   }
 
-  if (strlen(s) == 0) {
+  size_t length = strlen(s);
+
+  if (length == 0) {
     return true;
   }
-
-  size_t length = strlen(s);
 
   size_t left = 0;
   size_t right = length - 1;
