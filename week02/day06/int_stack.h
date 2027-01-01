@@ -1,24 +1,18 @@
 #pragma once
 
-#include <vector>
 #include <cstddef>
+#include <vector>
 
 class IntStack {
-private:
+   private:
     std::vector<int> data_;
 
-public:
-    void push(int value) {
-        data_.push_back(value);
-    }
+   public:
+    void push(int value) { data_.push_back(value); }
 
-    std::size_t size() const {
-        return data_.size();
-    }
+    std::size_t size() const { return data_.size(); }
 
-    bool empty() const {
-        return data_.empty();
-    }
+    bool empty() const { return data_.empty(); }
 
     bool pop(int& out) {
         if (empty()) {

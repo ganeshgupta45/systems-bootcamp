@@ -54,9 +54,9 @@ int main() {
     return 0;
 }
 
-// Time Complexity = Big-O(n) cause, we only do n/2 swaps here and constants drop
-// Space Complexity = Big-O(1)
-// in place is Better Cause it Saves the Memory by not Using Another array Just
-// Change the Orignal One.
-// For sizeof(arr) / sizeof(arr[0]) replacement for the hardcoded n, sizeof(arr) gives size of the pointer WHich is 8
-// and divinding by sixe(arr[0]) which is 4 the value would be 2 Which is incorrect the size of arr is 5.
+// Time Complexity = Big-O(n) cause, we only do n/2 swaps here and constants
+// drop Space Complexity = Big-O(1) in place is Better Cause it Saves the Memory
+// by not Using Another array Just Change the Orignal One. For sizeof(arr) /
+// sizeof(arr[0]) replacement for the hardcoded n, sizeof(arr) gives size of the
+// pointer WHich is 8 and divinding by sixe(arr[0]) which is 4 the value would
+// be 2 Which is incorrect the size of arr is 5.

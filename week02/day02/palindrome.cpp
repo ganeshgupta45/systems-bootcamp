@@ -1,52 +1,48 @@
 #include <cstring>
 #include <iostream>
 
-bool is_palindrome(const char *s) {
-
-  if (s == nullptr) {
-    return false;
-  }
-
-  size_t length = strlen(s);
-
-  if (length == 0) {
-    return true;
-  }
-
-  size_t left = 0;
-  size_t right = length - 1;
-
-  while (left < right) {
-
-    if (s[left] != s[right]) {
-      return false;
+bool is_palindrome(const char* s) {
+    if (s == nullptr) {
+        return false;
     }
 
-    left++;
-    right--;
-  }
+    size_t length = strlen(s);
 
-  return true;
+    if (length == 0) {
+        return true;
+    }
+
+    size_t left = 0;
+    size_t right = length - 1;
+
+    while (left < right) {
+        if (s[left] != s[right]) {
+            return false;
+        }
+
+        left++;
+        right--;
+    }
+
+    return true;
 }
 
 int main() {
+    const char* tests[] = {"racecar", "abba", "abc", "ab", "a", "", nullptr};
 
-  const char *tests[] = {"racecar", "abba", "abc", "ab", "a", "", nullptr};
+    for (const char* s : tests) {
+        bool result = is_palindrome(s);
 
-  for (const char *s : tests) {
+        if (s == nullptr) {
+            std::cout << "nullptr -> ";
+        } else {
+            std::cout << "\"" << s << "\" -> ";
+        }
 
-    bool result = is_palindrome(s);
-
-    if (s == nullptr) {
-      std::cout << "nullptr -> ";
-    } else {
-      std::cout << "\"" << s << "\" -> ";
+        std::cout << std::boolalpha << result << std::endl;
     }
 
-    std::cout << std::boolalpha << result << std::endl;
-  }
-
-  return 0;
+    return 0;
 }
 
 // Output:
