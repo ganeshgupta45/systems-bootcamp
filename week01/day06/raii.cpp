@@ -108,4 +108,5 @@ int main() {
     return 0;
 }
 
-// yes bye prints both times cause even if return is not there but function ends destructer calls. block scope output Prdiction Block scope: hello bye after
+// yes bye prints both times cause even if return is not there but function ends
+// destructer calls. block scope output Prdiction Block scope: hello bye after

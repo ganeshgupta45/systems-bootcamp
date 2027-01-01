@@ -4,84 +4,81 @@
 #include <vector>
 
 int main() {
+    // ==========================================
+    // STEP 1: WATCH CAPACITY GROW
+    // ==========================================
 
-  // ==========================================
-  // STEP 1: WATCH CAPACITY GROW
-  // ==========================================
+    std::cout << "\n===== STEP 1 =====\n";
 
-  std::cout << "\n===== STEP 1 =====\n";
+    std::vector<int> v;
 
-  std::vector<int> v;
+    // Prediction: Capacity will increase by 1 after every push_back().
+    // Observation: Capacity grows geometrically in my implementation.
 
-  // Prediction: Capacity will increase by 1 after every push_back().
-  // Observation: Capacity grows geometrically in my implementation.
+    for (int i = 0; i < 20; i++) {
+        v.push_back(i);
 
-  for (int i = 0; i < 20; i++) {
+        std::cout << "Size: " << v.size() << " Capacity: " << v.capacity()
+                  << std::endl;
+    }
 
-    v.push_back(i);
+    // ==========================================
+    // STEP 2: THE SHELF MOVES
+    // ==========================================
 
-    std::cout << "Size: " << v.size() << " Capacity: " << v.capacity()
-              << std::endl;
-  }
+    std::cout << "\n===== STEP 2 =====\n";
 
-  // ==========================================
-  // STEP 2: THE SHELF MOVES
-  // ==========================================
+    std::vector<int> v2;
 
-  std::cout << "\n===== STEP 2 =====\n";
+    v2.reserve(1);
+    v2.push_back(10);
 
-  std::vector<int> v2;
+    int* p = &v2[0];
 
-  v2.reserve(1);
-  v2.push_back(10);
+    // Prediction: The addresses will stop matching
+    // when the vector reallocates its memory.
 
-  int *p = &v2[0];
+    std::cout << "Initial address: " << &v2[0] << std::endl;
+    std::cout << "Old pointer: " << p << std::endl;
 
-  // Prediction: The addresses will stop matching
-  // when the vector reallocates its memory.
+    for (int i = 0; i < 10; i++) {
+        v2.push_back(i);
 
-  std::cout << "Initial address: " << &v2[0] << std::endl;
-  std::cout << "Old pointer: " << p << std::endl;
+        std::cout << "\nSize: " << v2.size() << " Capacity: " << v2.capacity();
 
-  for (int i = 0; i < 10; i++) {
+        std::cout << "\nCurrent address: " << &v2[0];
+        std::cout << "\nOld pointer: " << p;
 
-    v2.push_back(i);
+        std::cout << "\nMatching: " << (&v2[0] == p) << std::endl;
+    }
 
-    std::cout << "\nSize: " << v2.size() << " Capacity: " << v2.capacity();
+    // Observation: After reallocation, p is a dangling pointer.
+    // It must not be dereferenced.
 
-    std::cout << "\nCurrent address: " << &v2[0];
-    std::cout << "\nOld pointer: " << p;
+    // ==========================================
+    // STEP 3: UNCHECKED VS CHECKED
+    // ==========================================
 
-    std::cout << "\nMatching: " << (&v2[0] == p) << std::endl;
-  }
+    std::cout << "\n===== STEP 3 =====\n";
 
-  // Observation: After reallocation, p is a dangling pointer.
-  // It must not be dereferenced.
+    std::vector<int> v3 = {10, 20, 30, 40, 50};
 
-  // ==========================================
-  // STEP 3: UNCHECKED VS CHECKED
-  // ==========================================
+    // Experiment A: Checked access
+    // Prediction: at(10) will throw std::out_of_range.
 
-  std::cout << "\n===== STEP 3 =====\n";
+    try {
+        std::cout << v3.at(10);
+    } catch (const std::out_of_range& e) {
+        std::cout << "Exception: " << e.what() << std::endl;
+    }
 
-  std::vector<int> v3 = {10, 20, 30, 40, 50};
+    // Experiment B: Unchecked access
+    // Uncomment ONLY when testing separately.
+    // std::cout << v3[10];
 
-  // Experiment A: Checked access
-  // Prediction: at(10) will throw std::out_of_range.
+    // Observation: at() checks the index and throws an exception.
+    // operator[] does not check the index.
+    // Prefer at() when handling user input because it checks bounds.
 
-  try {
-    std::cout << v3.at(10);
-  } catch (const std::out_of_range &e) {
-    std::cout << "Exception: " << e.what() << std::endl;
-  }
-
-  // Experiment B: Unchecked access
-  // Uncomment ONLY when testing separately.
-  // std::cout << v3[10];
-
-  // Observation: at() checks the index and throws an exception.
-  // operator[] does not check the index.
-  // Prefer at() when handling user input because it checks bounds.
-
-  return 0;
+    return 0;
 }
