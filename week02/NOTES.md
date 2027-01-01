@@ -69,18 +69,17 @@ The command only prints the search path. It does not run or change the directori
 For example:
 
 ```bash
-printf 'apple\nbanana\napple\norange\nbanana\napple\n' | sort | uniq -c
-```
+sort fruits.txt | uniq -c```
 
 Output:
 
 ```text
       3 apple
       2 banana
-      1 orange
+      1 cherry
 ```
 
-Here, `sort` groups identical lines together, and `uniq -c` counts each group.
+Here, `sort` groups identical lines together, and `uniq -c` counts each group, `|` gives the output of 1st cmd to the input of another cmd like, here after the the fruits names goes to 
 
 ### 2. STL — `vector` and `unordered_map`
 
@@ -249,7 +248,14 @@ Before the merge, `main` stays at its existing commits and does not yet contain 
 
 Because the test only proves something about the version I actually ran. If I test one version but stage or commit a different version, the committed code may contain changes I never checked. I should inspect the staged diff and test the exact version I am committing.
 
----
+### 7. Vector pointer invalidation in Which - What capacity means? - Why vector allocates new memory? - Why the old pointer becomes invalid?
+
+Capacity tells how much space is there in current size vector. and if capacity exceds then vector allocates new bigger size memory in diff location. cause of changing
+the location the previous pointers become invalid.
+
+### 8. Valgrind double free?
+
+Double free happens when two objects copy same raw pointer it means if their destructers deleted  one allredy and other pointer tries to delete the memory same memroy twice than it causes the Valgrind double free error. std::vector can copy and deletes both the objects easily cause, vector creates the copies in completely diff locations at diff address so, their deletion can't cause valgrind errors.   
 
 ## Quick commands I used
 

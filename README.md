@@ -9,32 +9,49 @@ This repository contains my systems-programming practice, notes, and small exerc
 
 ## Build and run an example
 
-The repository uses a Makefile for building its example program.
+## Build and run an example
+
+The Makefile for the brackets example is located inside `week02/day06/`.
 
 From the repository root, run:
 
 ```bash
+cd week02/day06
+
 make
+
+./brackets
 ```
 
-This runs the Makefile's default target. After it finishes, run the executable produced by that target. Check the target's recipe in the `Makefile` for the exact executable name and run command.
+The `make` command builds the brackets program. The `./brackets` command runs the compiled executable.
 
-If the Makefile defines a named target, it can be built with:
+To remove the compiled executable, run:
 
 ```bash
-make <target-name>
+make clean
 ```
-
-Replace `<target-name>` with a target that actually exists in the Makefile.
 
 ## Repository layout
 
-```text
 systems-bootcamp/
 ├── README.md
+├── NOTES.md
 ├── week01/
+│   ├── NOTES.md
+│   ├── day01/
+│   ├── day02/
+│   ├── day03/
+│   ├── day04/
+│   ├── day05/
+│   └── day06/
 └── week02/
-    └── NOTES.md
-```
+    ├── NOTES.md
+    ├── day01/
+    ├── day02/
+    ├── day03/
+    ├── day04/
+    ├── day05/
+    └── day06/
+        └── Makefile
 
 More exercises and weekly notes will be added as I progress through the bootcamp.
