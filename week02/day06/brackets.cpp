@@ -60,4 +60,3 @@ We scan every character at most once.
 Space Complexity: O(n)
 In the worst case, all characters are opening brackets
 and get stored in the stack.
-*/
