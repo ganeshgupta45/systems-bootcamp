@@ -9,8 +9,6 @@ This repository contains my systems-programming practice, notes, and small exerc
 
 ## Build and run an example
 
-## Build and run an example
-
 The Makefile for the brackets example is located inside `week02/day06/`.
 
 From the repository root, run:
